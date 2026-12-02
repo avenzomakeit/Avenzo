@@ -8,4 +8,15 @@ const key='avenzo_products_v1';let products=JSON.parse(localStorage.getItem(key)
 {id:4,name:'Kitchen Storage Rack',price:399,old:799,cat:'Home & Kitchen',badge:'SALE',img:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80'}];
 function render(){document.getElementById('count').textContent='('+products.length+')';document.getElementById('list').innerHTML=products.map(p=>`<div class="prod"><img src="${p.img}"><b>${p.name}</b><div class="muted">₹${p.price} · ${p.cat}</div><div class="actions"><button class="btn" onclick="edit(${p.id})">Edit</button><button class="btn" onclick="del(${p.id})">Delete</button></div></div>`).join('')}
 function save(){let id=+document.getElementById('id').value||Date.now();let p={id,name:name.value.trim()||'New Product',price:+price.value||0,old:+old.value||0,cat:cat.value,badge:badge.value,img:img.value.trim()||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80',desc:desc.value};let i=products.findIndex(x=>x.id===id);if(i<0)products.push(p);else products[i]=p;localStorage.setItem(key,JSON.stringify(products));clearForm();render();alert('Saved. Store preview will use this product on this browser.')}function edit(id){let p=products.find(x=>x.id===id);for(let k of ['id','name','price','old','cat','badge','img','desc'])document.getElementById(k).value=p[k]??'';scrollTo({top:0,behavior:'smooth'})}function del(id){if(confirm('Delete this product?')){products=products.filter(p=>p.id!==id);localStorage.setItem(key,JSON.stringify(products));render()}}function clearForm(){document.querySelectorAll('input,textarea').forEach(x=>x.value='');document.getElementById('id').value=''}render();
+  <script>
+const AVENZO_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzEJwG-zewzS8hfcjwI2Phaq1lg8ppNtBjEJlCmxOsVfIcgjugtx8e-PDGy-KgJEZhGRw/exec';
+
+async function sendOrderToAvenzo(order) {
+  await fetch(AVENZO_BACKEND_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify(order)
+  });
+}
+</script>
 </script></body></html>
